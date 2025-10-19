@@ -1,0 +1,131 @@
+/* Reset ligero */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg1: #0f172a; /* azul oscuro */
+  --bg2: #0b2545; /* azul intermedio */
+  --accent: #56ccf2;
+  --muted: rgba(255, 255, 255, 0.7);
+  --white: #ffffff;
+  --radius: 12px;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
+  color: var(--white);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+
+.card {
+  width: 100%;
+  max-width: 1100px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: 0 6px 30px rgba(2,6,23,0.6);
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+h1.page-title {
+  font-size: 1.6rem;
+  letter-spacing: 0.2px;
+  color: var(--white);
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Tabla */
+.table-wrap {
+  overflow-x: auto;
+  border-radius: 10px;
+  padding: 6px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+}
+
+thead th {
+  text-align: left;
+  padding: 14px 12px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+tbody td {
+  padding: 12px;
+  border-bottom: 1px dashed rgba(255,255,255,0.03);
+  font-size: 0.95rem;
+}
+
+.time-col {
+  width: 110px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Celdas */
+.cell {
+  min-height: 56px;
+  vertical-align: middle;
+  border-radius: 8px;
+  padding: 10px;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+tbody tr:hover .cell {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(2,6,23,0.5);
+}
+
+.busy {
+  background: linear-gradient(90deg, rgba(86,204,242,0.12), rgba(86,204,242,0.06));
+  border: 1px solid rgba(86,204,242,0.16);
+}
+
+.free {
+  background: rgba(255,255,255,0.02);
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.8rem;
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.04);
+  margin-right: 6px;
+}
+
+/* Responsive */
+@media (max-width: 720px) {
+  h1.page-title {
+    font-size: 1.2rem;
+  }
+  .time-col {
+    width: 84px;
+  }
+}
